@@ -1,8 +1,16 @@
-local command = assert(vim.env.QUAZI_LSP_COMMAND, "set QUAZI_LSP_COMMAND to the qz executable")
-assert(command ~= "", "set QUAZI_LSP_COMMAND to the qz executable")
-
-vim.opt.runtimepath:prepend(vim.fn.getcwd())
-vim.cmd("runtime plugin/quazi.lua")
+-- QUAZI_SMOKE_INSTALLED: the plugin was installed as a package and loaded by
+-- Neovim's startup (tests/install-smoke.sh); `qz` comes from PATH.
+if vim.env.QUAZI_SMOKE_INSTALLED == "1" then
+  local loaded = vim.api.nvim_get_runtime_file("plugin/quazi.lua", true)
+  assert(#loaded == 1, "expected one installed plugin/quazi.lua, found " .. #loaded)
+  assert(loaded[1]:find("/pack/", 1, true), "plugin was not loaded from a package: " .. loaded[1])
+  assert(vim.lsp.is_enabled("quazi"), "installed plugin did not enable the quazi LSP")
+else
+  local command = assert(vim.env.QUAZI_LSP_COMMAND, "set QUAZI_LSP_COMMAND to the qz executable")
+  assert(command ~= "", "set QUAZI_LSP_COMMAND to the qz executable")
+  vim.opt.runtimepath:prepend(vim.fn.getcwd())
+  vim.cmd("runtime plugin/quazi.lua")
+end
 vim.cmd("filetype on")
 
 local root = vim.fn.tempname()
