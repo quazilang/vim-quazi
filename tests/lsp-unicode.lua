@@ -2,8 +2,8 @@
 -- client sends incremental UTF-16 edits next to non-BMP text, then the test
 -- compares diagnostics and hover positions with Neovim's own UTF-16 indexes
 -- and the formatted buffer with `qz fmt` output for the same text.
-local command = assert(vim.env.QUAZI_LSP_COMMAND, "set QUAZI_LSP_COMMAND to the qz executable")
-assert(command ~= "", "set QUAZI_LSP_COMMAND to the qz executable")
+local command = assert(vim.env.QZ_LSP_COMMAND, "set QZ_LSP_COMMAND to the qz executable")
+assert(command ~= "", "set QZ_LSP_COMMAND to the qz executable")
 
 vim.opt.runtimepath:prepend(vim.fn.getcwd())
 vim.cmd("runtime plugin/quazi.lua")

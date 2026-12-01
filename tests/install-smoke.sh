@@ -18,10 +18,10 @@ git -C "$repository_dir" ls-files -z --cached --others --exclude-standard \
 ln -s "$qz_path" "$work_dir/bin/qz"
 
 cd "$work_dir"
-env -u QUAZI_LSP_COMMAND \
+env -u QZ_LSP_COMMAND \
   HOME="$work_dir" XDG_CONFIG_HOME="$work_dir/config" XDG_DATA_HOME="$work_dir/data" \
   XDG_STATE_HOME="$work_dir/state" XDG_CACHE_HOME="$work_dir/cache" \
-  NVIM_LOG_FILE="$work_dir/nvim.log" PATH="$work_dir/bin:$PATH" QUAZI_SMOKE_INSTALLED=1 \
+  NVIM_LOG_FILE="$work_dir/nvim.log" PATH="$work_dir/bin:$PATH" QZ_SMOKE_INSTALLED=1 \
   "$NVIM" --headless -u NORC -i NONE \
   -l "$package_dir/tests/lsp-smoke.lua"
 printf 'PASS Neovim install smoke\n'

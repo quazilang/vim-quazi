@@ -10,7 +10,7 @@ augroup quazi_filetype
 augroup END
 
 function! s:quazi_lsp_command() abort
-  let l:command = empty($QUAZI_LSP_COMMAND) ? 'qz' : $QUAZI_LSP_COMMAND
+  let l:command = empty($QZ_LSP_COMMAND) ? 'qz' : $QZ_LSP_COMMAND
   return [l:command, 'lsp']
 endfunction
 

@@ -23,7 +23,7 @@ log=$work_dir/result.log
 status=0
 # Vim needs a terminal to reach VimEnter; util-linux `script` provides one.
 vim_command=$(printf '%q ' "$VIM_COMMAND" -N -u NORC -i NONE -X -S "$start_dir/vim-quazi/tests/vim-lsp-smoke.vim")
-env -u QUAZI_LSP_COMMAND HOME="$work_dir" PATH="$work_dir/bin:$PATH" QUAZI_SMOKE_LOG="$log" TERM=xterm \
+env -u QZ_LSP_COMMAND HOME="$work_dir" PATH="$work_dir/bin:$PATH" QZ_SMOKE_LOG="$log" TERM=xterm \
   timeout 60 script -qec "$vim_command" /dev/null </dev/null >/dev/null 2>&1 || status=$?
 if [[ $status -ne 0 ]] || ! grep -qx PASS "$log" 2>/dev/null; then
   cat "$log" >&2 2>/dev/null || true

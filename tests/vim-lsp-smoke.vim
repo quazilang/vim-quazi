@@ -5,7 +5,7 @@
 let s:hover = v:null
 
 function! s:fail(message) abort
-  call writefile([a:message], $QUAZI_SMOKE_LOG, 'a')
+  call writefile([a:message], $QZ_SMOKE_LOG, 'a')
   cquit 1
 endfunction
 
@@ -57,7 +57,7 @@ function! s:run(timer) abort
   catch
     call s:fail(v:exception . ' at ' . v:throwpoint)
   endtry
-  call writefile(['PASS'], $QUAZI_SMOKE_LOG, 'a')
+  call writefile(['PASS'], $QZ_SMOKE_LOG, 'a')
   qall!
 endfunction
 

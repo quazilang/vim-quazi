@@ -28,7 +28,7 @@ for the contained LSP to initialize, requests hover information, and performs
 the standard shutdown/exit handshake before cleaning up the test process:
 
 ```bash
-QUAZI_LSP_COMMAND=/absolute/path/to/qz \
+QZ_LSP_COMMAND=/absolute/path/to/qz \
 XDG_STATE_HOME=/tmp/nvim-quazi-state \
 NVIM_LOG_FILE=/tmp/nvim-quazi.log \
 nvim --headless -u NONE -i NONE -l tests/lsp-smoke.lua
@@ -41,7 +41,7 @@ Neovim's UTF-16 indexes, and requires whole-document formatting to equal
 `qz fmt` output for the same text:
 
 ```bash
-QUAZI_LSP_COMMAND=/absolute/path/to/qz \
+QZ_LSP_COMMAND=/absolute/path/to/qz \
 XDG_STATE_HOME=/tmp/nvim-quazi-state \
 NVIM_LOG_FILE=/tmp/nvim-quazi.log \
 nvim --headless -u NONE -i NONE -l tests/lsp-unicode.lua
@@ -59,7 +59,7 @@ hover smoke above:
 QZ=/absolute/path/to/qz bash tests/install-smoke.sh
 ```
 
-`QUAZI_LSP_COMMAND` accepts the path to one executable, so it is useful during
+`QZ_LSP_COMMAND` accepts the path to one executable, so it is useful during
 local development when the compiler is not installed on `PATH`; normal editor
 use continues to launch `qz lsp`. The command above uses POSIX environment
 syntax; set the same variable with your shell's platform-specific syntax.
@@ -70,7 +70,7 @@ Ordinary Vim does not implement Neovim's built-in LSP API, but this package
 also supports Vim 8+ through [vim-lsp](https://github.com/prabirshrestha/vim-lsp).
 Install `vim-lsp` and this package, ensuring `vim-lsp` is loaded first. The
 Vim adapter assigns the `quazi` filetype to `.qz` files and registers `qz lsp`.
-It honors the same `QUAZI_LSP_COMMAND` override. Completion mappings and UI
+It honors the same `QZ_LSP_COMMAND` override. Completion mappings and UI
 preferences belong to the user's `vim-lsp` configuration.
 
 To verify a Vim installation, `tests/vim-install-smoke.sh` installs vim-lsp
